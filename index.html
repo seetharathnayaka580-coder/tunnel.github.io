@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TUNNEL LK — V2Ray Configurations for Sri Lanka</title>
+<meta name="description" content="Premium V2Ray configurations on high-speed Singapore servers. 30-day validity, no device limits, direct Telegram support for Sri Lankan networks." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0f14;
+    --bg-raised: #10161d;
+    --line: #1f2933;
+    --ink: #e9eef2;
+    --ink-dim: #93a2b0;
+    --ink-faint: #5b6b78;
+    --signal: #ffb020;
+    --relay: #43d9c4;
+    --danger: #ff6b6b;
+    --radius: 14px;
+    --wrap: 1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--signal); color:#111;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* background grid texture */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ===== Nav ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:var(--wrap); margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; }
+  .brand-mark{
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(145deg, var(--signal), var(--relay));
+    position:relative; flex:none;
+  }
+  .brand-mark::after{
+    content:""; position:absolute; inset:6px;
+    border-radius:4px; background:var(--bg);
+  }
+  .brand span{ color:var(--relay); }
+  .nav-links{ display:flex; gap:28px; font-size:0.92rem; color:var(--ink-dim); }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--signal); color:#151005; font-weight:600; font-size:0.9rem;
+    padding:10px 18px; border-radius:999px; white-space:nowrap;
+    transition:transform .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-1px); }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:8px 10px; font-size:1rem; }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ===== Hero ===== */
+  .hero{ padding:88px 0 40px; position:relative; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem; letter-spacing:0.08em;
+    color:var(--relay); background:rgba(67,217,196,0.08);
+    border:1px solid rgba(67,217,196,0.25); padding:6px 12px; border-radius:999px;
+    margin-bottom:22px; text-transform:uppercase;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--relay); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1{ font-size:clamp(2.4rem, 5.4vw, 4.1rem); font-weight:700; max-width:760px; }
+  .hero h1 .accent{ color:var(--signal); }
+  .hero p.lede{ margin-top:22px; font-size:1.1rem; color:var(--ink-dim); max-width:560px; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem;
+    padding:14px 26px; border-radius:10px; display:inline-flex; align-items:center; gap:10px;
+    border:1px solid transparent; cursor:pointer; text-decoration:none;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn-primary{ background:var(--signal); color:#151005; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ background:transparent; border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--relay); color:var(--relay); }
+
+  .hero-strip{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:38px; }
+  .strip-item{ display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--ink-dim); }
+  .strip-item svg{ width:16px; height:16px; flex:none; color:var(--relay); }
+
+  /* ===== Signal path signature visual ===== */
+  .signal-visual{ margin-top:56px; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-raised); padding:28px 20px 10px; overflow:hidden; }
+  .signal-visual svg{ width:100%; height:auto; }
+  .signal-caption{ display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--ink-faint); padding:14px 4px 6px; border-top:1px solid var(--line); margin-top:8px; }
+  .signal-caption .live{ color:var(--relay); }
+
+  /* ===== Section shell ===== */
+  section{ padding:84px 0; }
+  .section-head{ max-width:620px; margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:16px; }
+  .section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.4rem); }
+  .section-head p{ color:var(--ink-dim); margin-top:12px; font-size:1rem; }
+
+  /* ===== Features ===== */
+  .feature-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .feature-card{ background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius); padding:24px; transition:border-color .15s ease, transform .15s ease; }
+  .feature-card:hover{ border-color:rgba(255,176,32,0.4); transform:translateY(-3px); }
+  .feature-card .icon{ width:36px; height:36px; color:var(--signal); margin-bottom:16px; }
+  .feature-card h3{ font-size:1.02rem; font-weight:600; margin-bottom:8px; }
+  .feature-card p{ font-size:0.88rem; color:var(--ink-dim); margin:0; }
+
+  @media (max-width:900px){ .feature-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .feature-grid{ grid-template-columns:1fr; } }
+
+  /* ===== Plans ===== */
+  .plan-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .plan-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 20px; display:flex; flex-direction:column; position:relative;
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .plan-card:hover{ transform:translateY(-4px); }
+  .plan-card.popular{ border-color:var(--signal); box-shadow:0 0 0 1px var(--signal), 0 20px 40px -20px rgba(255,176,32,0.35); }
+  .plan-badge{
+    position:absolute; top:-12px; left:20px; background:var(--signal); color:#151005;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+    padding:4px 10px; border-radius:999px;
+  }
+  .plan-gb{ font-family:'JetBrains Mono',monospace; color:var(--ink-dim); font-size:0.8rem; margin-bottom:6px; }
+  .plan-price{ font-family:'Space Grotesk',sans-serif; font-size:1.9rem; font-weight:700; }
+  .plan-price sup{ font-size:0.95rem; color:var(--ink-dim); font-weight:500; margin-right:2px; }
+  .plan-sub{ font-size:0.78rem; color:var(--ink-faint); margin-bottom:18px; }
+  .plan-list{ list-style:none; margin:0 0 22px; padding:0; font-size:0.82rem; color:var(--ink-dim); display:flex; flex-direction:column; gap:8px; }
+  .plan-list li{ display:flex; align-items:flex-start; gap:8px; }
+  .plan-list svg{ width:14px; height:14px; color:var(--relay); flex:none; margin-top:2px; }
+  .plan-cta{
+    margin-top:auto; text-align:center; padding:12px; border-radius:8px; border:1px solid var(--line);
+    color:var(--ink); font-size:0.88rem; font-weight:600; text-decoration:none;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .plan-card.popular .plan-cta{ background:var(--signal); color:#151005; border-color:var(--signal); }
+  .plan-cta:hover{ border-color:var(--relay); }
+  .plans-note{ margin-top:24px; font-size:0.85rem; color:var(--ink-faint); }
+  .plans-note a{ color:var(--relay); text-decoration:underline; }
+
+  @media (max-width:960px){ .plan-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .plan-grid{ grid-template-columns:1fr; } }
+
+  /* ===== Networks ===== */
+  .net-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .net-chip{
+    display:flex; align-items:center; gap:12px; background:var(--bg-raised);
+    border:1px solid var(--line); border-radius:10px; padding:16px 18px; font-size:0.92rem; font-weight:500;
+  }
+  .net-chip .dot{ width:8px; height:8px; border-radius:50%; background:var(--relay); flex:none; }
+  .net-note{ margin-top:20px; font-size:0.82rem; color:var(--ink-faint); }
+  @media (max-width:760px){ .net-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:480px){ .net-grid{ grid-template-columns:1fr; } }
+
+  /* ===== How it works — real sequence, numbers earn their place ===== */
+  .steps{ position:relative; padding-left:8px; }
+  .step{ display:flex; gap:22px; position:relative; padding-bottom:38px; }
+  .step:last-child{ padding-bottom:0; }
+  .step-num{
+    font-family:'JetBrains Mono',monospace; font-weight:600; font-size:0.9rem;
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--bg-raised);
+    display:flex; align-items:center; justify-content:center; flex:none; color:var(--relay); z-index:1;
+  }
+  .step::before{
+    content:""; position:absolute; left:21px; top:44px; bottom:0; width:1px; background:var(--line);
+  }
+  .step:last-child::before{ display:none; }
+  .step h3{ font-size:1.02rem; font-weight:600; margin-bottom:4px; }
+  .step p{ font-size:0.88rem; color:var(--ink-dim); margin:0; max-width:440px; }
+
+  /* ===== Payment card ===== */
+  .payment-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; max-width:460px;
+  }
+  .payment-card h3{ font-size:1.2rem; margin-bottom:22px; }
+  .pay-row{ margin-bottom:18px; }
+  .pay-row .label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:4px; }
+  .pay-row .value{ font-size:1.02rem; font-weight:600; }
+  .pay-row .value.acc{ font-family:'JetBrains Mono',monospace; color:var(--signal); font-size:1.15rem; letter-spacing:0.02em; }
+  .copy-btn{
+    display:inline-flex; align-items:center; gap:8px; margin-top:6px;
+    background:transparent; border:1px solid var(--line); color:var(--ink);
+    padding:9px 14px; border-radius:8px; font-size:0.82rem; cursor:pointer;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .copy-btn:hover{ border-color:var(--relay); color:var(--relay); }
+  .copy-btn svg{ width:14px; height:14px; }
+  .pay-notice{
+    margin-top:20px; background:rgba(255,176,32,0.07); border:1px solid rgba(255,176,32,0.25);
+    border-radius:10px; padding:14px 16px; font-size:0.82rem; color:var(--ink-dim);
+  }
+
+  /* ===== Stats band ===== */
+  .stats-band{ background:var(--bg-raised); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat{ padding:36px 20px; text-align:center; border-left:1px solid var(--line); }
+  .stat:first-child{ border-left:none; }
+  .stat .num{ font-family:'Space Grotesk',sans-serif; font-size:2.1rem; font-weight:700; color:var(--signal); }
+  .stat .lbl{ font-size:0.8rem; color:var(--ink-dim); margin-top:4px; }
+  @media (max-width:760px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } .stat:nth-child(3){ border-left:none; } }
+
+  /* ===== CTA banner ===== */
+  .cta-banner{
+    background:radial-gradient(circle at 30% 20%, rgba(67,217,196,0.14), transparent 55%), var(--bg-raised);
+    border:1px solid var(--line); border-radius:20px; padding:64px 40px; text-align:center;
+  }
+  .cta-banner h2{ font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:14px; }
+  .cta-banner p{ color:var(--ink-dim); max-width:520px; margin:0 auto 28px; }
+  .cta-banner .tg{ margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--ink-dim); }
+  .cta-banner .tg a{ color:var(--relay); }
+
+  /* ===== FAQ ===== */
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{
+    width:100%; background:none; border:none; color:var(--ink); text-align:left;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:20px 4px; font-size:0.98rem; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer;
+  }
+  .faq-q svg{ width:18px; height:18px; color:var(--ink-faint); flex:none; transition:transform .2s ease; }
+  .faq-item.open .faq-q svg{ transform:rotate(45deg); color:var(--signal); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .25s ease; }
+  .faq-a p{ padding:0 4px 20px; margin:0; font-size:0.9rem; color:var(--ink-dim); max-width:640px; }
+
+  /* ===== Footer ===== */
+  footer{ border-top:1px solid var(--line); padding:56px 0 30px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+  .footer-brand p{ color:var(--ink-dim); font-size:0.88rem; margin-top:14px; max-width:320px; }
+  .footer-col h4{ font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:14px; }
+  .footer-col a{ display:block; color:var(--ink-dim); font-size:0.88rem; text-decoration:none; margin-bottom:10px; }
+  .footer-col a:hover{ color:var(--relay); }
+  .footer-bottom{ border-top:1px solid var(--line); padding-top:24px; font-size:0.76rem; color:var(--ink-faint); line-height:1.7; }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr; gap:28px; } }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <div class="brand"><div class="brand-mark"></div>TUNNEL <span>LK</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="#networks">Networks</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#plans">Get Your Config</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Relay online · Singapore</span>
+      <h1>One tunnel. <span class="accent">Every network.</span></h1>
+      <p class="lede">Premium V2Ray configurations built for Sri Lankan networks — high-speed Singapore servers, 30-day validity, no device limits, and setup handled directly over Telegram.</p>
+      <div class="hero-actions">
+        <a href="#plans" class="btn btn-primary">View Plans →</a>
+        <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="btn btn-ghost">Message on Telegram</a>
+      </div>
+      <div class="hero-strip">
+        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</div>
+        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</div>
+        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</div>
+        <div class="strip-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low ping</div>
+      </div>
+
+      <!-- signature signal-path visual: a routed line from local networks to the SG relay -->
+      <div class="signal-visual">
+        <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pathGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#43d9c4"/>
+              <stop offset="100%" stop-color="#ffb020"/>
+            </linearGradient>
+          </defs>
+          <!-- origin nodes (local networks) -->
+          <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5b6b78">
+            <circle cx="60" cy="50" r="4" fill="#43d9c4"/><text x="76" y="54">Dialog</text>
+            <circle cx="60" cy="110" r="4" fill="#43d9c4"/><text x="76" y="114">Mobitel</text>
+            <circle cx="60" cy="170" r="4" fill="#43d9c4"/><text x="76" y="174">SLT</text>
+          </g>
+          <path d="M64 50 C 220 50, 260 110, 420 110" stroke="url(#pathGrad)" stroke-width="1.5" fill="none" opacity="0.55"/>
+          <path d="M64 110 C 220 110, 260 110, 420 110" stroke="url(#pathGrad)" stroke-width="1.5" fill="none" opacity="0.55"/>
+          <path d="M64 170 C 220 170, 260 110, 420 110" stroke="url(#pathGrad)" stroke-width="1.5" fill="none" opacity="0.55"/>
+          <!-- relay node -->
+          <circle cx="440" cy="110" r="22" fill="none" stroke="#ffb020" stroke-width="1.5"/>
+          <circle cx="440" cy="110" r="4" fill="#ffb020"/>
+          <text x="440" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#ffb020">TUNNEL RELAY</text>
+          <!-- traveling packet -->
+          <circle r="4" fill="#e9eef2">
+            <animateMotion dur="3.2s" repeatCount="indefinite" path="M64 110 C 220 110, 260 110, 420 110"/>
+          </circle>
+          <!-- outbound to destination -->
+          <path d="M462 110 C 620 110, 660 60, 830 60" stroke="#43d9c4" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <circle cx="836" cy="60" r="4" fill="#43d9c4"/>
+          <text x="852" y="64" font-family="JetBrains Mono, monospace" font-size="11" fill="#5b6b78">web</text>
+          <path d="M462 110 C 620 110, 660 160, 830 160" stroke="#43d9c4" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <circle cx="836" cy="160" r="4" fill="#43d9c4"/>
+          <text x="852" y="164" font-family="JetBrains Mono, monospace" font-size="11" fill="#5b6b78">stream</text>
+          <circle r="3.5" fill="#43d9c4">
+            <animateMotion dur="2.4s" repeatCount="indefinite" path="M462 110 C 620 110, 660 60, 830 60"/>
+          </circle>
+        </svg>
+        <div class="signal-caption">
+          <span>ROUTE // LOCAL_ISP → SG_RELAY → DESTINATION</span>
+          <span class="live">● ENCRYPTED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><div class="num">30</div><div class="lbl">Days validity</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">Data plans</div></div>
+        <div class="stat"><div class="num mono" style="font-size:1.6rem;">SG</div><div class="lbl">Server location</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="lbl">Telegram support</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Tunnel LK</span>
+        <h2>Built around what actually matters</h2>
+        <p>No bloat, no confusing tiers — just fast, stable configurations for everyday browsing and streaming.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="0.6" fill="currentColor"/><circle cx="7" cy="17" r="0.6" fill="currentColor"/></svg>
+          <h3>High-speed SG servers</h3>
+          <p>Singapore-based infrastructure tuned for a smooth, responsive connection.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="8" height="14" rx="1.5"/><rect x="14" y="7" width="6" height="12" rx="1.5"/></svg>
+          <h3>No device limits</h3>
+          <p>Use your configuration across your supported devices without extra restrictions.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22a10 10 0 100-20 10 10 0 000 20z"/><path d="M12 7v5l3 2"/></svg>
+          <h3>Low ping</h3>
+          <p>Optimized routing keeps latency down for browsing, gaming, and streaming alike.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          <h3>30-day validity</h3>
+          <p>Every plan runs a full working month — no surprise cutoffs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Choose your V2Ray plan</h2>
+        <p>Simple, data-based pricing with 30-day validity on every tier.</p>
+      </div>
+      <div class="plan-grid">
+
+        <div class="plan-card">
+          <div class="plan-gb">100 GB</div>
+          <div class="plan-price"><sup>Rs.</sup>150</div>
+          <div class="plan-sub">Bank / EZ Cash</div>
+          <ul class="plan-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low latency</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</li>
+          </ul>
+          <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="plan-cta">Get 100 GB</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-gb">150 GB</div>
+          <div class="plan-price"><sup>Rs.</sup>200</div>
+          <div class="plan-sub">Bank / EZ Cash</div>
+          <ul class="plan-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low latency</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</li>
+          </ul>
+          <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="plan-cta">Get 150 GB</a>
+        </div>
+
+        <div class="plan-card popular">
+          <span class="plan-badge">Popular</span>
+          <div class="plan-gb">200 GB</div>
+          <div class="plan-price"><sup>Rs.</sup>250</div>
+          <div class="plan-sub">Bank / EZ Cash</div>
+          <ul class="plan-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low latency</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</li>
+          </ul>
+          <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="plan-cta">Get 200 GB</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-gb">250 GB</div>
+          <div class="plan-price"><sup>Rs.</sup>300</div>
+          <div class="plan-sub">Bank / EZ Cash</div>
+          <ul class="plan-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low latency</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</li>
+          </ul>
+          <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="plan-cta">Get 250 GB</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-gb">300 GB</div>
+          <div class="plan-price"><sup>Rs.</sup>350</div>
+          <div class="plan-sub">Bank / EZ Cash</div>
+          <ul class="plan-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>30-day validity</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>High-speed SG servers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Low latency</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>No device limits</li>
+          </ul>
+          <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="plan-cta">Get 300 GB</a>
+        </div>
+
+      </div>
+      <p class="plans-note">Payments accepted via bank transfer or EZ Cash. See <a href="#payment">payment details</a>.</p>
+    </div>
+  </section>
+
+  <!-- NETWORKS -->
+  <section id="networks">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Compatibility</span>
+        <h2>Supported configurations</h2>
+        <p>V2Ray configurations available for selected supported networks and services.</p>
+      </div>
+      <div class="net-grid">
+        <div class="net-chip"><span class="dot"></span>Dialog Router Zoom</div>
+        <div class="net-chip"><span class="dot"></span>Mobitel Zoom</div>
+        <div class="net-chip"><span class="dot"></span>Airtel 260</div>
+        <div class="net-chip"><span class="dot"></span>Airtel Zoom</div>
+        <div class="net-chip"><span class="dot"></span>Airtel TikTok</div>
+        <div class="net-chip"><span class="dot"></span>SLT Fiber Zoom</div>
+        <div class="net-chip"><span class="dot"></span>Hutch Zoom</div>
+        <div class="net-chip"><span class="dot"></span>SLT Zoom</div>
+        <div class="net-chip"><span class="dot"></span>SLT Entertainment</div>
+      </div>
+      <p class="net-note">Availability and compatibility may vary depending on the network, package, location, and current network conditions.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Process</span>
+        <h2>How it works</h2>
+        <p>From choosing a plan to getting connected — four steps, in order.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div><h3>Choose your plan</h3><p>Select the V2Ray data plan that suits your needs.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div><h3>Make payment</h3><p>Pay using the available bank transfer or EZ Cash.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div><h3>Send payment receipt</h3><p>Send your payment receipt through Telegram.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div><h3>Receive your configuration</h3><p>Get your V2Ray configuration and setup instructions through Telegram.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Payment details</span>
+        <h2>Bank transfer</h2>
+        <p>Send payment, then message your receipt on Telegram to receive your configuration.</p>
+      </div>
+      <div class="payment-card">
+        <h3>Payment Details</h3>
+        <div class="pay-row"><div class="label">Bank</div><div class="value">Sampath Bank</div></div>
+        <div class="pay-row">
+          <div class="label">Account Number</div>
+          <div class="value acc" id="acc-num">102052476855</div>
+          <button class="copy-btn" id="copy-btn" onclick="copyAccount()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span id="copy-label">Copy Account Number</span>
+          </button>
+        </div>
+        <div class="pay-row"><div class="label">Account Name</div><div class="value">B.K.P.S. Gunarathna</div></div>
+        <div class="pay-row"><div class="label">Branch</div><div class="value">Eheliyagoda Branch</div></div>
+        <div class="pay-notice">After completing your payment, please send your payment receipt through Telegram to receive your configuration.</div>
+        <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:18px;">Send Payment Receipt on Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section>
+    <div class="wrap">
+      <div class="cta-banner">
+        <h2>Ready to get connected?</h2>
+        <p>Choose your plan, complete your payment, and send your receipt through Telegram. Our team will send your configuration and setup information.</p>
+        <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener" class="btn btn-primary">Contact TUNNEL LK on Telegram</a>
+        <div class="tg">Telegram: <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener">@X_x_x_xzZ</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">How long is the V2Ray configuration valid?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Every plan runs for 30 days from the date it's activated.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you support multiple devices?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Yes — there's no device limit on your configuration across supported devices.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Which networks are supported?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>See the Supported Configurations section above for the current list of compatible networks and packages.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I receive my configuration?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>After payment, send your receipt via Telegram and you'll receive your configuration and setup instructions there.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How do I contact TUNNEL LK?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Message us directly on Telegram at @X_x_x_xzZ — support is available every day.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I get a refund?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a"><p>Reach out on Telegram and our team will review your case directly.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><div class="brand-mark"></div>TUNNEL <span>LK</span></div>
+        <p>Affordable V2Ray configurations with high-speed Singapore servers, built for supported Sri Lankan networks.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#plans">Plans</a>
+        <a href="#networks">Supported networks</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://t.me/X_x_x_xzZ" target="_blank" rel="noopener">Telegram: @X_x_x_xzZ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      TUNNEL LK is an independent service provider. Network names and trademarks belong to their respective owners. Service availability and performance may vary depending on network conditions, location, and applicable policies.<br>
+      © 2026 TUNNEL LK. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Copy account number
+  function copyAccount(){
+    const num = document.getElementById('acc-num').textContent.trim();
+    const label = document.getElementById('copy-label');
+    navigator.clipboard.writeText(num).then(()=>{
+      label.textContent = 'Copied!';
+      setTimeout(()=>{ label.textContent = 'Copy Account Number'; }, 1800);
+    }).catch(()=>{
+      label.textContent = 'Copy failed';
+      setTimeout(()=>{ label.textContent = 'Copy Account Number'; }, 1800);
+    });
+  }
+</script>
+</body>
+</html>
